@@ -1,0 +1,27 @@
+{% extends 'pages/base.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md mt-12">
+    <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">{{ action }} Post</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="space-y-6">
+            {{ form.as_p }}  
+        </div>
+
+        <div class="mt-8 text-center">
+            <button type="submit" class="w-full py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition">
+                {{ action }}
+            </button>
+        </div>
+    </form>
+
+    <div class="mt-6 text-center">
+        <a href="{% url 'post_list' %}" class="text-blue-600 hover:text-blue-800 transition">
+            ← Back to Posts
+        </a>
+    </div>
+</div>
+{% endblock %}

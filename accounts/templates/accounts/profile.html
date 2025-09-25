@@ -1,0 +1,32 @@
+{% extends 'pages/base.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md mt-12">
+    <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">User Profile</h2>
+
+    <div class="text-center mb-8">
+        {% if user.profile.profile_image %}
+            <img src="{{ user.profile.profile_image.url }}" alt="Profile Image"
+                 class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-blue-600 mb-4">
+        {% else %}
+            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Default Profile Image"
+                 class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-gray-300 mb-4">
+        {% endif %}
+    </div>
+
+    <div class="space-y-6">
+        <p class="text-lg text-gray-700">
+            <strong class="font-semibold">Username:</strong> {{ user.username }}
+        </p>
+        <p class="text-lg text-gray-700">
+            <strong class="font-semibold">Email:</strong> {{ user.email }}
+        </p>
+    </div>
+
+    <div class="mt-8 text-center">
+        <a href="{% url 'edit_profile' %}" class="inline-block bg-blue-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-blue-700 transition">
+            Edit Profile
+        </a>
+    </div>
+</div>
+{% endblock %}

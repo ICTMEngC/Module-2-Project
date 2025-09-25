@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blogger Project{% endblock %}</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+    <header class="bg-white shadow">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">Blogger</h1>
+            <nav class="space-x-4">
+                <a href="{% url 'home' %}" class="text-gray-700 hover:text-blue-500">Home</a>
+                <a href="{% url 'post_list' %}" class="text-gray-700 hover:text-blue-500">Blog Posts</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="text-gray-700 hover:text-blue-500">Profile</a>
+                    <a href="{% url 'logout' %}" class="text-gray-700 hover:text-red-500">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-gray-700 hover:text-green-500">Login</a>
+                    <a href="{% url 'register' %}" class="text-gray-700 hover:text-green-500">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-6">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
